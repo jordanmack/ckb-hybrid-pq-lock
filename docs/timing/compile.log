@@ -13,3 +13,6 @@
 1795683823 1795683895 71.90 0 make build test clippy | make build test clippy
 1795683902 1795683927 24.76 0 clippy agility-cli | cargo clippy -p agility-cli --release
 1795683951 1795683964 12.55 0 make build test clippy | make build test clippy
+1795684556 1795684556 0.27 0 agility-crypto KAT test (final) | cargo test -p agility-crypto
+1795684556 1795684559 2.39 0 make build test clippy (final) | make build test clippy
+1795684565 1795684569 3.27 0 tests nocapture cycles (final) | cargo test -p tests --release -- --nocapture --test-threads 1

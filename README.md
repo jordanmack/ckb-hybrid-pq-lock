@@ -33,7 +33,7 @@ See `docs/adr/0001-hybrid-pq-signature.md` for why these two schemes were chosen
 
 ## Build and test
 
-Every command runs at low priority. `scripts/timed` adds `ionice -c3 nice -n19` and logs the build time to `docs/timing/compile.log`.
+Every command runs at low priority. `scripts/timed` adds `ionice -c3 nice -n19` and logs the build time to `docs/timing/compile.log`. `scripts/timing_report.py` writes `docs/build-timing.md` from that log.
 
 ```sh
 scripts/timed "make build test clippy" make build test clippy
