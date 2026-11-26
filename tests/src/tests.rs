@@ -439,3 +439,287 @@ fn key_file_roundtrip() {
     assert_eq!(key.pubkeys(), again.pubkeys());
     assert!(HybridKey::from_key_file(&file[1..]).is_err());
 }
+
+// ---- Review follow-ups (docs/reviews/2026-11-26-lock-review.md) ----
+
+/// Spend with a custom first witness, signed over that witness.
+fn spend_with_first_witness(seed: u8, witness: Vec<u8>) -> (Env, TransactionView, Vec<Vec<u8>>) {
+    let mut env = Env::new();
+    let key = HybridKey::from_seeds(&[seed; 64]).unwrap();
+    let lock = env.lock_script(&key.args());
+    let input = env.input(&lock);
+    let mut witnesses = vec![witness];
+    let tx = build_tx(&mut env, vec![input], &lock, &witnesses);
+    sign_group(&key, &tx_hash(&tx), &mut witnesses, &[0], 1).unwrap();
+    let tx = with_witnesses(&tx, &witnesses);
+    (env, tx, witnesses)
+}
+
+fn witness_with(
+    lock_len: Option<usize>,
+    input_type: Option<Vec<u8>>,
+    output_type: Option<Vec<u8>>,
+) -> Vec<u8> {
+    WitnessArgs::new_builder()
+        .lock(lock_len.map(|n| Bytes::from(vec![0u8; n])).pack())
+        .input_type(input_type.map(Bytes::from).pack())
+        .output_type(output_type.map(Bytes::from).pack())
+        .build()
+        .as_bytes()
+        .to_vec()
+}
+
+#[test]
+fn input_type_is_signed() {
+    // A signed input_type field passes; changing it after signing fails.
+    let w = witness_with(Some(LOCK_LEN), Some(vec![1, 2, 3]), None);
+    let (env, tx, witnesses) = spend_with_first_witness(51, w);
+    env.ctx
+        .verify_tx(&tx, MAX_TX_CYCLES)
+        .expect("signed input_type");
+    let mut changed = WitnessArgs::from_slice(&witnesses[0]).unwrap();
+    changed = changed
+        .as_builder()
+        .input_type(Some(Bytes::from(vec![1, 2, 4])).pack())
+        .build();
+    let bad = vec![changed.as_bytes().to_vec()];
+    assert_lock_error(
+        env.ctx.verify_tx(&with_witnesses(&tx, &bad), MAX_TX_CYCLES),
+        Error::HaetaeSignature.code(),
+    );
+}
+
+#[test]
+fn output_type_added_after_signing_fails() {
+    let s = single_spend();
+    let changed = WitnessArgs::from_slice(&s.witnesses[0])
+        .unwrap()
+        .as_builder()
+        .output_type(Some(Bytes::from(vec![7])).pack())
+        .build();
+    let bad = vec![changed.as_bytes().to_vec()];
+    assert_lock_error(
+        s.env
+            .ctx
+            .verify_tx(&with_witnesses(&s.tx, &bad), MAX_TX_CYCLES),
+        Error::HaetaeSignature.code(),
+    );
+}
+
+#[test]
+fn zero_signatures_with_valid_pubkeys_fail() {
+    let mut s = single_spend();
+    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let sig_start = range.start + agility_lock_core::PUBKEYS_LEN;
+    s.witnesses[0][sig_start..range.end].fill(0);
+    let tx = with_witnesses(&s.tx, &s.witnesses);
+    assert_lock_error(
+        s.env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
+        Error::HaetaeSignature.code(),
+    );
+}
+
+#[test]
+fn valid_haetae_with_zero_qruov_signature_fails() {
+    // Only the QR-UOV half is wrong: proves the AND, not just the first check.
+    let mut s = single_spend();
+    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let q_start = range.end - agility_lock_core::agility_crypto::QRUOV_SIG_LEN;
+    s.witnesses[0][q_start..range.end].fill(0);
+    let tx = with_witnesses(&s.tx, &s.witnesses);
+    assert_lock_error(
+        s.env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
+        Error::QruovSignature.code(),
+    );
+}
+
+#[test]
+fn non_witness_args_witness_fails() {
+    let mut env = Env::new();
+    let key = HybridKey::from_seeds(&[11u8; 64]).unwrap();
+    let lock = env.lock_script(&key.args());
+    let input = env.input(&lock);
+    let tx = build_tx(&mut env, vec![input], &lock, &[vec![1, 2, 3, 4, 5]]);
+    assert_lock_error(
+        env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
+        Error::WitnessEncoding.code(),
+    );
+}
+
+#[test]
+fn missing_lock_field_fails() {
+    let mut env = Env::new();
+    let key = HybridKey::from_seeds(&[11u8; 64]).unwrap();
+    let lock = env.lock_script(&key.args());
+    let input = env.input(&lock);
+    let tx = build_tx(
+        &mut env,
+        vec![input],
+        &lock,
+        &[witness_with(None, None, None)],
+    );
+    assert_lock_error(
+        env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
+        Error::LockLength.code(),
+    );
+}
+
+#[test]
+fn long_args_fail() {
+    let mut env = Env::new();
+    let key = HybridKey::from_seeds(&[11u8; 64]).unwrap();
+    let mut args = key.args().to_vec();
+    args.push(0);
+    let lock = env.lock_script(&args);
+    let input = env.input(&lock);
+    let mut witnesses = vec![placeholder_witness()];
+    let tx = build_tx(&mut env, vec![input], &lock, &witnesses);
+    sign_group(&key, &tx_hash(&tx), &mut witnesses, &[0], 1).unwrap();
+    let tx = with_witnesses(&tx, &witnesses);
+    assert_lock_error(
+        env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
+        Error::ArgsLength.code(),
+    );
+}
+
+#[test]
+fn two_groups_with_large_extra_witness_exceed_cycle_limit() {
+    // Documented limit: 2 hybrid groups fit only with small witnesses beyond the inputs.
+    let mut env = Env::new();
+    let a = HybridKey::from_seeds(&[61u8; 64]).unwrap();
+    let b = HybridKey::from_seeds(&[62u8; 64]).unwrap();
+    let lock_a = env.lock_script(&a.args());
+    let lock_b = env.lock_script(&b.args());
+    let inputs = vec![env.input(&lock_a), env.input(&lock_b)];
+    let mut witnesses = vec![
+        placeholder_witness(),
+        placeholder_witness(),
+        vec![0u8; 100_000],
+    ];
+    let tx = build_tx(&mut env, inputs, &lock_a, &witnesses);
+    let h = tx_hash(&tx);
+    sign_group(&a, &h, &mut witnesses, &[0], 2).unwrap();
+    sign_group(&b, &h, &mut witnesses, &[1], 2).unwrap();
+    let tx = with_witnesses(&tx, &witnesses);
+    let err = env
+        .ctx
+        .verify_tx(&tx, MAX_TX_CYCLES)
+        .expect_err("over the cycle limit");
+    assert!(err.to_string().contains("ExceededMaximumCycles"), "{err}");
+}
+
+#[test]
+fn built_lock_binary_is_fresh() {
+    // Guard against testing a stale build/: the binary must be newer than every lock source file.
+    let top = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .unwrap();
+    let bin = top.join("build/release/ckb-agility-lock");
+    let bin_time = std::fs::metadata(&bin)
+        .expect("built lock binary")
+        .modified()
+        .unwrap();
+    let mut stack = vec![
+        top.join("contracts/ckb-agility-lock/src"),
+        top.join("crates/agility-lock-core/src"),
+        top.join("crates/agility-crypto/src"),
+        top.join("crates/agility-crypto/c"),
+    ];
+    while let Some(dir) = stack.pop() {
+        for e in std::fs::read_dir(&dir).unwrap() {
+            let p = e.unwrap().path();
+            if p.is_dir() {
+                stack.push(p);
+            } else if !p.extension().is_some_and(|x| x == "md") {
+                let t = std::fs::metadata(&p).unwrap().modified().unwrap();
+                assert!(
+                    t <= bin_time,
+                    "{} is newer than the built lock; run make build",
+                    p.display()
+                );
+            }
+        }
+    }
+}
+
+// ---- Official KAT vectors inside CKB-VM (RISC-V build of agility-crypto) ----
+
+fn kat_field(text: &str, key: &str) -> Vec<u8> {
+    let line = text
+        .lines()
+        .find(|l| l.starts_with(&format!("{key} = ")))
+        .unwrap_or_else(|| panic!("missing {key}"));
+    let hex = line.split(" = ").nth(1).unwrap().trim();
+    (0..hex.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&hex[i..i + 2], 16).unwrap())
+        .collect()
+}
+
+/// Run the test-only kat-verifier binary in CKB-VM on one encoded case.
+fn run_kat_verifier(payload: Vec<u8>) -> Result<u64, CkbError> {
+    let mut ctx = Context::default();
+    let out_point = ctx.deploy_cell_by_name("kat-verifier");
+    let lock = ctx
+        .build_script_with_hash_type(&out_point, ScriptHashType::Data2, Bytes::new())
+        .unwrap();
+    let input_op = ctx.create_cell(
+        CellOutput::new_builder()
+            .capacity(CAPACITY)
+            .lock(lock.clone())
+            .build(),
+        Bytes::new(),
+    );
+    let tx = TransactionBuilder::default()
+        .input(CellInput::new_builder().previous_output(input_op).build())
+        .output(CellOutput::new_builder().capacity(1000).lock(lock).build())
+        .output_data(Bytes::new().pack())
+        .witness(Bytes::from(payload).pack())
+        .build();
+    let tx = ctx.complete_tx(tx);
+    ctx.verify_tx(&tx, 200_000_000)
+}
+
+fn kat_payload(scheme: u8, ctx: &[u8], msg: &[u8], pk: &[u8], sig: &[u8]) -> Vec<u8> {
+    let mut v = vec![scheme, ctx.len() as u8];
+    v.extend_from_slice(ctx);
+    v.extend_from_slice(&(msg.len() as u32).to_le_bytes());
+    v.extend_from_slice(msg);
+    v.extend_from_slice(pk);
+    v.extend_from_slice(sig);
+    v
+}
+
+const HAETAE_KAT: &str = include_str!("../../crates/agility-crypto/tests/kat/haetae5_count0.rsp");
+const QRUOV_KAT: &str =
+    include_str!("../../crates/agility-crypto/tests/kat/qruov_1q127L3_shake_count0.rsp");
+
+#[test]
+fn haetae5_kat_verifies_in_ckb_vm() {
+    let (ctx, msg, pk, sig) = (
+        kat_field(HAETAE_KAT, "ctx"),
+        kat_field(HAETAE_KAT, "msg"),
+        kat_field(HAETAE_KAT, "pk"),
+        kat_field(HAETAE_KAT, "sig"),
+    );
+    let cycles = run_kat_verifier(kat_payload(1, &ctx, &msg, &pk, &sig)).expect("KAT verifies");
+    println!("HAETAE-5 KAT verify in CKB-VM: {cycles} cycles");
+    let mut bad = msg.clone();
+    bad[0] ^= 1;
+    assert_lock_error(run_kat_verifier(kat_payload(1, &ctx, &bad, &pk, &sig)), 1);
+}
+
+#[test]
+fn qruov_kat_verifies_in_ckb_vm() {
+    let (msg, pk, sm) = (
+        kat_field(QRUOV_KAT, "msg"),
+        kat_field(QRUOV_KAT, "pk"),
+        kat_field(QRUOV_KAT, "sm"),
+    );
+    let sig = &sm[..agility_lock_core::agility_crypto::QRUOV_SIG_LEN];
+    let cycles = run_kat_verifier(kat_payload(2, &[], &msg, &pk, sig)).expect("KAT verifies");
+    println!("QR-UOV 1q127L3 KAT verify in CKB-VM: {cycles} cycles");
+    let mut bad = msg.clone();
+    bad[0] ^= 1;
+    assert_lock_error(run_kat_verifier(kat_payload(2, &[], &bad, &pk, sig)), 1);
+}

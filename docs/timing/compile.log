@@ -8,3 +8,8 @@
 1795682436 1795682451 14.67 0 tests build (cargo test --no-run) | cargo test -p tests --no-run
 1795682522 1795682534 12.20 0 make build test clippy | make build test clippy
 1795682538 1795682541 3.65 0 make build test clippy | make build test clippy
+1795682849 1795682982 132.87 0 agility-cli build | cargo build -p agility-cli --release
+1795682989 1795682998 8.76 0 agility-cli build | cargo build -p agility-cli --release
+1795683823 1795683895 71.90 0 make build test clippy | make build test clippy
+1795683902 1795683927 24.76 0 clippy agility-cli | cargo clippy -p agility-cli --release
+1795683951 1795683964 12.55 0 make build test clippy | make build test clippy

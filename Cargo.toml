@@ -1,9 +1,11 @@
 [workspace]
 members = [
     "contracts/ckb-agility-lock",
+    "contracts/kat-verifier",
     "tests",
     "crates/agility-crypto",
     "crates/agility-lock-core",
+    "crates/agility-cli",
 ]
 resolver = "2"
 

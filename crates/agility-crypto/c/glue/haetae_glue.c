@@ -1,13 +1,16 @@
-/* HAETAE-5 wrapper. Uses the empty context string, as in the HAETAE KAT. */
+/* HAETAE-5 wrapper with explicit seeds and an explicit context string.
+ * The lock passes the empty context; the KAT test uses the KAT context. */
 #include <string.h>
 #include "api.h"
 #include "agility.h"
 
-/* The vendored sign.c references randombytes() only in the unseeded API,
- * which this crate never calls. A failing stub keeps the link closed. */
+/* The vendored sign.c calls randombytes() only in the unseeded API, which
+ * ignores its return value. Trap so that a call can never sign with a fixed
+ * seed; this crate only uses the seeded *_internal functions. */
 int randombytes(uint8_t *out, size_t outlen) {
-    memset(out, 0, outlen);
-    return -1;
+    (void)out;
+    (void)outlen;
+    __builtin_trap();
 }
 
 int agility_haetae_keypair(uint8_t *pk, uint8_t *sk, const uint8_t seed[32]) {
