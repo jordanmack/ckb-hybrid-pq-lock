@@ -1,0 +1,12 @@
+{
+  "cell_recipes": [
+    {
+      "name": "ckb-agility-lock",
+      "tx_hash": "0x91e756807a5abff68704adffd95e3f08fdab5b9d0ffb0c5e9cf42a3640a1df9e",
+      "index": 0,
+      "occupied_capacity": 2144000000000,
+      "data_hash": "0xa23e8a7a9a0defb4185b790c985461b7c11fdfecba46bf4a1f5dab3fd4a9812a"
+    }
+  ],
+  "dep_group_recipes": []
+}
