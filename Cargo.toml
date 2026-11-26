@@ -2,6 +2,7 @@
 members = [
     "contracts/ckb-agility-lock",
     "tests",
+    "crates/agility-crypto",
 ]
 resolver = "2"
 

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Run a compile command at low priority and log its wall time.
+# Usage: scripts/timed <label> <command...>
+# Each line in docs/timing/compile.log: start_epoch end_epoch seconds exit label | command
+set -u
+label="$1"; shift
+log="$(cd "$(dirname "$0")/.." && pwd)/docs/timing/compile.log"
+mkdir -p "$(dirname "$log")"
+start=$(date +%s.%N)
+ionice -c3 nice -n19 "$@"
+rc=$?
+end=$(date +%s.%N)
+dur=$(awk -v s="$start" -v e="$end" 'BEGIN { printf "%.2f", e - s }')
+printf '%s %s %s %s %s | %s\n' "${start%.*}" "${end%.*}" "$dur" "$rc" "$label" "$*" >> "$log"
+exit $rc
