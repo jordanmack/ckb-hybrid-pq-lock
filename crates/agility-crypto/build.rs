@@ -33,7 +33,10 @@ const QRUOV_SRCS: &[&str] = &[
 
 fn base(riscv: bool) -> cc::Build {
     let mut b = cc::Build::new();
-    b.opt_level(3).warnings(true).extra_warnings(true).warnings_into_errors(true);
+    b.opt_level(3)
+        .warnings(true)
+        .extra_warnings(true)
+        .warnings_into_errors(true);
     if riscv {
         b.include("c/glue/libc")
             .flag("-ffreestanding")

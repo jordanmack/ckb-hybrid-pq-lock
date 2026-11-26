@@ -21,7 +21,14 @@ const QRUOV_KAT: &str = include_str!("kat/qruov_1q127L3_shake_count0.rsp");
 fn rust_sizes_match_c() {
     assert_eq!(
         c_sizes(),
-        [HAETAE_PK_LEN, HAETAE_SK_LEN, HAETAE_SIG_LEN, QRUOV_PK_LEN, QRUOV_SK_LEN, QRUOV_SIG_LEN]
+        [
+            HAETAE_PK_LEN,
+            HAETAE_SK_LEN,
+            HAETAE_SIG_LEN,
+            QRUOV_PK_LEN,
+            QRUOV_SK_LEN,
+            QRUOV_SIG_LEN
+        ]
     );
 }
 

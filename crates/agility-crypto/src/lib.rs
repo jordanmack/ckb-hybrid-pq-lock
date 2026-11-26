@@ -95,8 +95,13 @@ pub fn qruov_verify(pk: &[u8], msg: &[u8], sig: &[u8]) -> bool {
         return false;
     }
     unsafe {
-        ffi::agility_qruov_verify(sig.as_ptr(), sig.len(), msg.as_ptr(), msg.len(), pk.as_ptr())
-            == 0
+        ffi::agility_qruov_verify(
+            sig.as_ptr(),
+            sig.len(),
+            msg.as_ptr(),
+            msg.len(),
+            pk.as_ptr(),
+        ) == 0
     }
 }
 
@@ -106,7 +111,8 @@ pub fn haetae_keypair(
     pk: &mut [u8; HAETAE_PK_LEN],
     sk: &mut [u8; HAETAE_SK_LEN],
 ) -> Result<(), Error> {
-    let rc = unsafe { ffi::agility_haetae_keypair(pk.as_mut_ptr(), sk.as_mut_ptr(), seed.as_ptr()) };
+    let rc =
+        unsafe { ffi::agility_haetae_keypair(pk.as_mut_ptr(), sk.as_mut_ptr(), seed.as_ptr()) };
     if rc == 0 { Ok(()) } else { Err(Error::KeyGen) }
 }
 
