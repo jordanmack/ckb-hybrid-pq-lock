@@ -15,7 +15,8 @@ See `docs/adr/0001-hybrid-pq-signature.md` for why these two schemes were chosen
 | `crates/agility-cli` | The `agility` command-line tool for testnet. |
 | `tests` | ckb-testtool tests that run the built lock binary. |
 | `deployment/hybrid-lock.json` | The testnet deployment record used by the CLI. |
-| `docs/` | ADR, review, testnet examples, timing. |
+| `verification/spike` | Formal verification spike (Kani and CBMC). Run `verification/spike/run.sh`; each proof runs alone under a 4 GB memory cap. Plan: `docs/formal-verification/plan.md`. |
+| `docs/` | ADR, review, testnet examples, timing, formal verification plan. |
 
 ## Lock format
 
