@@ -2,7 +2,7 @@
 //! Kani proofs use must agree with the real molecule `WitnessArgsReader::verify`.
 //! Run with `cargo test` in verification/kani (`make verify` does this).
 
-use agility_fv::models::witness_args_verify;
+use hpq_fv::models::witness_args_verify;
 use ckb_gen_types::packed::{BytesOpt, WitnessArgs, WitnessArgsReader};
 use ckb_gen_types::prelude::*;
 

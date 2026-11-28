@@ -89,7 +89,7 @@ None for the lock found so far. Kani stubs the real `program_entry` through the 
 If a proof finds a bug that needs a lock change:
 
 1. Fix it, rebuild, and run `make build test`.
-2. Upgrade the code cell with Type ID (`agility build-deploy --upgrade`). The code hash stays the same, so the addresses stay the same.
+2. Upgrade the code cell with Type ID (`hpq build-deploy --upgrade`). The code hash stays the same, so the addresses stay the same.
 3. Replay all previous testnet examples on the new code: 2 each of basic, several inputs from one address, two hybrid addresses, and mixed with secp256k1, plus the 4 rejected dry-runs. Record them in `docs/testnet-examples.json` and `.md`, then run `scripts/check_examples.py`.
 
 ## Implementation work items

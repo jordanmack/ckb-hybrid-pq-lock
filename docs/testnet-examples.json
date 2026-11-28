@@ -90,5 +90,5 @@
     "tx_hash": "0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84",
     "note": "Valid signed Alice -> Bob 300 CKB; dry-run ACCEPTED (32,722,390 cycles) and never sent. The tampered copies come from it."
   },
-  "wrong_key_signing": "agility sign refuses to sign Alice's input with Bob's key: \"no key given for input group lock ckt1\u2026c7m\". The lock-level wrong-key case is covered by the tests signature_from_other_key_fails and wrong_args_fail (exit 23)."
+  "wrong_key_signing": "hpq sign refuses to sign Alice's input with Bob's key: \"no key given for input group lock ckt1\u2026c7m\". The lock-level wrong-key case is covered by the tests signature_from_other_key_fails and wrong_args_fail (exit 23)."
 }

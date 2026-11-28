@@ -1,7 +1,7 @@
 # Lock code review, 2026-11-26
 
 - Reviewer: independent subagent (security code review), run before the testnet deploy.
-- Scope: `contracts/ckb-agility-lock`, `crates/agility-lock-core`, `crates/agility-crypto` (Rust, C glue, build), and the tests.
+- Scope: `contracts/ckb-hybrid-pq-lock`, `crates/hpq-lock-core`, `crates/hpq-crypto` (Rust, C glue, build), and the tests.
 - Method: read the code and compare it with `secp256k1_blake160_sighash_all.c`; run the test suite; run extra negative cases against the built binary.
 
 ## Verdict

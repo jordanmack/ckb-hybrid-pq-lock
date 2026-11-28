@@ -1,0 +1,12 @@
+[package]
+name = "ckb-hybrid-pq-lock"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ckb-std = "1.1"
+hpq-lock-core = { path = "../../crates/hpq-lock-core" }
+
+[features]
+library = []
+native-simulator = ["library", "ckb-std/native-simulator"]

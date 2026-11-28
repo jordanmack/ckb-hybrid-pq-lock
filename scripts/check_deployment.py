@@ -44,11 +44,11 @@ def main():
     check("code cell is live", cell["status"] == "live")
     out = cell["cell"]["output"]
     data = bytes.fromhex(cell["cell"]["data"]["content"][2:])
-    local = open("build/release/ckb-agility-lock", "rb").read()
+    local = open("build/release/ckb-hybrid-pq-lock", "rb").read()
     print("code cell type script:", json.dumps(out["type"]))
     check("code cell type script is Type ID", out["type"]["code_hash"] == TYPE_ID and out["type"]["hash_type"] == "type")
     check("Type ID args match the record", out["type"]["args"] == dep["type_id_args"])
-    print(f"on-chain data: {len(data)} bytes; local build/release/ckb-agility-lock: {len(local)} bytes")
+    print(f"on-chain data: {len(data)} bytes; local build/release/ckb-hybrid-pq-lock: {len(local)} bytes")
     check("on-chain code equals the local binary byte for byte", data == local)
     check("node data hash equals the record", cell["cell"]["data"]["hash"] == dep["data_hash"])
 

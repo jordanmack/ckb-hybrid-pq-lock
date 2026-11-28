@@ -11,8 +11,8 @@ pub mod models;
 #[cfg(kani)]
 mod verify_lock_proofs {
     //! `verify_lock`: the final accept/reject decision.
-    use agility_lock_core::{ARGS_LEN, Error, LOCK_LEN, PUBKEYS_LEN, verify_lock};
-    use agility_lock_core::agility_crypto::{HAETAE_PK_LEN, HAETAE_SIG_LEN, QRUOV_PK_LEN, QRUOV_SIG_LEN};
+    use hpq_lock_core::{ARGS_LEN, Error, LOCK_LEN, PUBKEYS_LEN, verify_lock};
+    use hpq_lock_core::hpq_crypto::{HAETAE_PK_LEN, HAETAE_SIG_LEN, QRUOV_PK_LEN, QRUOV_SIG_LEN};
 
     // What each stub saw: the address and length of each slice, and the answer it gave.
     static mut BASE: usize = 0;
@@ -49,9 +49,9 @@ mod verify_lock_proofs {
     /// Each call gets the documented slice of the lock and the same message.
     /// Error precedence matches the exit codes 20, 22, 23, 24, 25.
     #[kani::proof]
-    #[kani::stub(agility_lock_core::pubkey_hash, hash_stub)]
-    #[kani::stub(agility_crypto::haetae_verify, haetae_stub)]
-    #[kani::stub(agility_crypto::qruov_verify, qruov_stub)]
+    #[kani::stub(hpq_lock_core::pubkey_hash, hash_stub)]
+    #[kani::stub(hpq_crypto::haetae_verify, haetae_stub)]
+    #[kani::stub(hpq_crypto::qruov_verify, qruov_stub)]
     fn verify_lock_exact_decision() {
         let args_len: usize = kani::any();
         kani::assume(args_len <= 64);
@@ -110,7 +110,7 @@ mod verify_lock_proofs {
 mod lock_range_proofs {
     //! `lock_range`: where the lock bytes are inside the first witness.
     use crate::models;
-    use agility_lock_core::{Error, LOCK_LEN, lock_range};
+    use hpq_lock_core::{Error, LOCK_LEN, lock_range};
     use molecule::error::{VerificationError, VerificationResult};
 
     // The model's answer for the last call, so the checks do not run the model twice.
@@ -221,7 +221,7 @@ mod lock_range_proofs {
 mod sighash_proofs {
     //! `SighashAll`: the bytes fed to the hash. blake2b `update` is modeled as
     //! appending to a log, so the proof checks the exact byte stream.
-    use agility_lock_core::SighashAll;
+    use hpq_lock_core::SighashAll;
 
     const CAP: usize = 24;
     static mut LOG: [u8; CAP] = [0; CAP];
@@ -249,7 +249,7 @@ mod sighash_proofs {
     #[kani::proof]
     #[kani::unwind(20)]
     #[kani::stub(blake2b_ref::Blake2b::update, update_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_model)]
     fn add_witness_format() {
         let bytes: [u8; 12] = kani::any();
         let n: usize = kani::any();
@@ -269,7 +269,7 @@ mod sighash_proofs {
     #[kani::proof]
     #[kani::unwind(18)]
     #[kani::stub(blake2b_ref::Blake2b::update, update_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_model)]
     fn zeroed_witness_equals_zeroed_copy() {
         let bytes: [u8; 8] = kani::any();
         let n: usize = kani::any();
@@ -296,9 +296,9 @@ mod sighash_proofs {
     #[kani::proof]
     #[kani::unwind(120)]
     #[kani::stub(blake2b_ref::Blake2b::update, chunk_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_model)]
     fn zeroed_witness_real_size() {
-        const LOCK: usize = agility_lock_core::LOCK_LEN;
+        const LOCK: usize = hpq_lock_core::LOCK_LEN;
         let w = vec![7u8; 20 + LOCK + 3];
         unsafe { W_START = w.as_ptr() as usize; W_END = W_START + w.len(); }
         let mut h = SighashAll::new(&[0; 32]);
@@ -340,10 +340,10 @@ mod sighash_proofs {
 
 #[cfg(kani)]
 mod entry_proofs {
-    //! `program_entry` (contracts/ckb-agility-lock/src/main.rs) over a model
+    //! `program_entry` (contracts/ckb-hybrid-pq-lock/src/main.rs) over a model
     //! transaction. Syscalls are stubs; `lock_range` and `verify_lock` are
     //! replaced by models of their proven contracts above; hashing is a log.
-    use agility_lock_core::{Error, SighashAll};
+    use hpq_lock_core::{Error, SighashAll};
     use ckb_std::ckb_constants::Source;
     use ckb_std::ckb_types::packed::Script;
     use ckb_std::ckb_types::prelude::*;
@@ -456,15 +456,15 @@ mod entry_proofs {
     #[kani::stub(ckb_std::high_level::load_tx_hash, load_tx_hash_stub)]
     #[kani::stub(ckb_std::high_level::load_witness, load_witness_stub)]
     #[kani::stub(ckb_std::high_level::load_input_since, load_input_since_stub)]
-    #[kani::stub(agility_lock_core::lock_range, lock_range_model)]
-    #[kani::stub(agility_lock_core::verify_lock, verify_lock_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_witness, add_witness_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::finish, finish_stub)]
+    #[kani::stub(hpq_lock_core::lock_range, lock_range_model)]
+    #[kani::stub(hpq_lock_core::verify_lock, verify_lock_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_witness, add_witness_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::finish, finish_stub)]
     fn entry_accepts_only_with_exact_sighash() {
         setup(32);
-        let code = ckb_agility_lock::program_entry();
+        let code = ckb_hybrid_pq_lock::program_entry();
         unsafe {
             if code == 0 {
                 assert!(!FAIL_SCRIPT && !FAIL_TXHASH && FIRST_OK && FAIL_WIT_AT >= WIT_CALLS);
@@ -490,15 +490,15 @@ mod entry_proofs {
     #[kani::stub(ckb_std::high_level::load_tx_hash, load_tx_hash_stub)]
     #[kani::stub(ckb_std::high_level::load_witness, load_witness_stub)]
     #[kani::stub(ckb_std::high_level::load_input_since, load_input_since_stub)]
-    #[kani::stub(agility_lock_core::lock_range, lock_range_model)]
-    #[kani::stub(agility_lock_core::verify_lock, verify_lock_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_witness, add_witness_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::finish, finish_stub)]
+    #[kani::stub(hpq_lock_core::lock_range, lock_range_model)]
+    #[kani::stub(hpq_lock_core::verify_lock, verify_lock_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_witness, add_witness_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::finish, finish_stub)]
     fn entry_exit_codes() {
         setup(32);
-        let code = ckb_agility_lock::program_entry();
+        let code = ckb_hybrid_pq_lock::program_entry();
         let first_missing = unsafe { GROUP[0] >= N_WIT };
         unsafe {
             if FAIL_SCRIPT || FAIL_TXHASH { assert!(code == 10); }
@@ -521,15 +521,15 @@ mod entry_proofs {
     #[kani::stub(ckb_std::high_level::load_tx_hash, load_tx_hash_stub)]
     #[kani::stub(ckb_std::high_level::load_witness, load_witness_stub)]
     #[kani::stub(ckb_std::high_level::load_input_since, load_input_since_stub)]
-    #[kani::stub(agility_lock_core::lock_range, lock_range_model)]
-    #[kani::stub(agility_lock_core::verify_lock, verify_lock_model)]
-    #[kani::stub(agility_lock_core::SighashAll::new, new_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_witness, add_witness_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
-    #[kani::stub(agility_lock_core::SighashAll::finish, finish_stub)]
+    #[kani::stub(hpq_lock_core::lock_range, lock_range_model)]
+    #[kani::stub(hpq_lock_core::verify_lock, verify_lock_model)]
+    #[kani::stub(hpq_lock_core::SighashAll::new, new_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_witness, add_witness_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::add_zeroed_witness, add_zeroed_stub)]
+    #[kani::stub(hpq_lock_core::SighashAll::finish, finish_stub)]
     fn entry_passes_args_unchanged() {
         setup(20);
-        let code = ckb_agility_lock::program_entry();
+        let code = ckb_hybrid_pq_lock::program_entry();
         unsafe {
             if VERIFY_CALLED { assert!(VERIFY_ARGS_LEN == 20 && code == 20); }
         }

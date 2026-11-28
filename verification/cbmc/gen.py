@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
-c = here / "../../crates/agility-crypto/c"
+c = here / "../../crates/hpq-crypto/c"
 src = (c / "glue/prim_shake.c").read_text()
 out = pathlib.Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)

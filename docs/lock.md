@@ -18,11 +18,11 @@
 
 | Path | What it is |
 |---|---|
-| `contracts/ckb-agility-lock` | The on-chain lock (RISC-V, ckb-std). |
+| `contracts/ckb-hybrid-pq-lock` | The on-chain lock (RISC-V, ckb-std). |
 | `contracts/kat-verifier` | Test-only program that runs the official KAT vectors in CKB-VM. Never deploy it. |
-| `crates/agility-crypto` | Rust bindings over the official HAETAE and QR-UOV C code (`c/`, see `c/PATCHES.md`). |
-| `crates/agility-lock-core` | Shared lock logic: signing message, witness layout, args hash, verify, and the off-chain signer. |
-| `crates/agility-cli` | The `agility` command-line tool for testnet. |
+| `crates/hpq-crypto` | Rust bindings over the official HAETAE and QR-UOV C code (`c/`, see `c/PATCHES.md`). |
+| `crates/hpq-lock-core` | Shared lock logic: signing message, witness layout, args hash, verify, and the off-chain signer. |
+| `crates/hpq-cli` | The `hpq` command-line tool for testnet. |
 | `tests` | ckb-testtool tests that run the built lock binary. |
 | `deployment/hybrid-lock.json` | The testnet deployment record used by the CLI. |
 | `verification` | Bounded formal proofs (Kani and CBMC). Each proof runs alone under a memory cap. |
@@ -38,8 +38,8 @@ scripts/timed "make build test clippy" make build test clippy
 ## CLI
 
 ```sh
-cargo build -p agility-cli --release
-A=target/release/agility
+cargo build -p hpq-cli --release
+A=target/release/hpq
 $A keygen --out ~/.config/ckb-hybrid-pq-lock/alice.hybrid
 $A address --key ~/.config/ckb-hybrid-pq-lock/alice.hybrid
 $A balance <address>

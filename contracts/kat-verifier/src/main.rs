@@ -2,7 +2,7 @@
 #![cfg_attr(not(test), no_main)]
 
 //! TEST ONLY. Never deploy. Lets the test suite run the RISC-V build of
-//! agility-crypto on official KAT vectors inside CKB-VM.
+//! hpq-crypto on official KAT vectors inside CKB-VM.
 //!
 //! Witness 0 of the group (raw bytes):
 //! `scheme (1: 1 = HAETAE-5, 2 = QR-UOV) || ctx_len (1) || ctx || msg_len (u32 LE) || msg || pk || sig`.
@@ -16,7 +16,7 @@ ckb_std::entry!(program_entry);
 #[cfg(not(any(feature = "library", test)))]
 ckb_std::default_alloc!(16384, 1258306, 64);
 
-use agility_crypto::*;
+use hpq_crypto::*;
 use ckb_std::ckb_constants::Source;
 use ckb_std::high_level::load_witness;
 

@@ -1,8 +1,8 @@
 //! Hybrid lock tests: real HAETAE-5 + QR-UOV keys and signatures from the
-//! shipped signer (`agility-lock-core::signer`), verified by the built lock
+//! shipped signer (`hpq-lock-core::signer`), verified by the built lock
 //! binary in CKB-VM through `verify_tx`.
-use agility_lock_core::signer::{HybridKey, sign_group};
-use agility_lock_core::{Error, LOCK_LEN};
+use hpq_lock_core::signer::{HybridKey, sign_group};
+use hpq_lock_core::{Error, LOCK_LEN};
 use ckb_testtool::ckb_error::Error as CkbError;
 use ckb_testtool::ckb_types::{
     bytes::Bytes,
@@ -24,7 +24,7 @@ struct Env {
 impl Env {
     fn new() -> Self {
         let mut ctx = Context::default();
-        let lock_out_point = ctx.deploy_cell_by_name("ckb-agility-lock");
+        let lock_out_point = ctx.deploy_cell_by_name("ckb-hybrid-pq-lock");
         Env {
             ctx,
             lock_out_point,
@@ -152,9 +152,9 @@ fn valid_single_spend_passes_under_70m_cycles() {
 #[test]
 fn bad_haetae_signature_fails() {
     let mut s = single_spend();
-    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let range = hpq_lock_core::lock_range(&s.witnesses[0]).unwrap();
     // First byte of the HAETAE signature.
-    s.witnesses[0][range.start + agility_lock_core::PUBKEYS_LEN] ^= 1;
+    s.witnesses[0][range.start + hpq_lock_core::PUBKEYS_LEN] ^= 1;
     let tx = with_witnesses(&s.tx, &s.witnesses);
     assert_lock_error(
         s.env.ctx.verify_tx(&tx, MAX_TX_CYCLES),
@@ -165,7 +165,7 @@ fn bad_haetae_signature_fails() {
 #[test]
 fn bad_qruov_signature_fails() {
     let mut s = single_spend();
-    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let range = hpq_lock_core::lock_range(&s.witnesses[0]).unwrap();
     // Last byte of the QR-UOV signature.
     s.witnesses[0][range.end - 1] ^= 1;
     let tx = with_witnesses(&s.tx, &s.witnesses);
@@ -400,7 +400,7 @@ fn mixed_with_secp256k1_passes() {
     sign_group(&hybrid, &h, &mut witnesses, &[0], 2).unwrap();
 
     // secp256k1 sighash-all over its own group (input 1), with the lock zero-filled.
-    let mut hasher = agility_lock_core::SighashAll::new(&h);
+    let mut hasher = hpq_lock_core::SighashAll::new(&h);
     hasher.add_witness(&witnesses[1]);
     let message = hasher.finish();
     let sig = secp_key
@@ -509,8 +509,8 @@ fn output_type_added_after_signing_fails() {
 #[test]
 fn zero_signatures_with_valid_pubkeys_fail() {
     let mut s = single_spend();
-    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
-    let sig_start = range.start + agility_lock_core::PUBKEYS_LEN;
+    let range = hpq_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let sig_start = range.start + hpq_lock_core::PUBKEYS_LEN;
     s.witnesses[0][sig_start..range.end].fill(0);
     let tx = with_witnesses(&s.tx, &s.witnesses);
     assert_lock_error(
@@ -523,8 +523,8 @@ fn zero_signatures_with_valid_pubkeys_fail() {
 fn valid_haetae_with_zero_qruov_signature_fails() {
     // Only the QR-UOV half is wrong: proves the AND, not just the first check.
     let mut s = single_spend();
-    let range = agility_lock_core::lock_range(&s.witnesses[0]).unwrap();
-    let q_start = range.end - agility_lock_core::agility_crypto::QRUOV_SIG_LEN;
+    let range = hpq_lock_core::lock_range(&s.witnesses[0]).unwrap();
+    let q_start = range.end - hpq_lock_core::hpq_crypto::QRUOV_SIG_LEN;
     s.witnesses[0][q_start..range.end].fill(0);
     let tx = with_witnesses(&s.tx, &s.witnesses);
     assert_lock_error(
@@ -614,16 +614,16 @@ fn built_lock_binary_is_fresh() {
     let top = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
         .unwrap();
-    let bin = top.join("build/release/ckb-agility-lock");
+    let bin = top.join("build/release/ckb-hybrid-pq-lock");
     let bin_time = std::fs::metadata(&bin)
         .expect("built lock binary")
         .modified()
         .unwrap();
     let mut stack = vec![
-        top.join("contracts/ckb-agility-lock/src"),
-        top.join("crates/agility-lock-core/src"),
-        top.join("crates/agility-crypto/src"),
-        top.join("crates/agility-crypto/c"),
+        top.join("contracts/ckb-hybrid-pq-lock/src"),
+        top.join("crates/hpq-lock-core/src"),
+        top.join("crates/hpq-crypto/src"),
+        top.join("crates/hpq-crypto/c"),
     ];
     while let Some(dir) = stack.pop() {
         for e in std::fs::read_dir(&dir).unwrap() {
@@ -642,7 +642,7 @@ fn built_lock_binary_is_fresh() {
     }
 }
 
-// ---- Official KAT vectors inside CKB-VM (RISC-V build of agility-crypto) ----
+// ---- Official KAT vectors inside CKB-VM (RISC-V build of hpq-crypto) ----
 
 fn kat_field(text: &str, key: &str) -> Vec<u8> {
     let line = text
@@ -690,9 +690,9 @@ fn kat_payload(scheme: u8, ctx: &[u8], msg: &[u8], pk: &[u8], sig: &[u8]) -> Vec
     v
 }
 
-const HAETAE_KAT: &str = include_str!("../../crates/agility-crypto/tests/kat/haetae5_count0.rsp");
+const HAETAE_KAT: &str = include_str!("../../crates/hpq-crypto/tests/kat/haetae5_count0.rsp");
 const QRUOV_KAT: &str =
-    include_str!("../../crates/agility-crypto/tests/kat/qruov_1q127L3_shake_count0.rsp");
+    include_str!("../../crates/hpq-crypto/tests/kat/qruov_1q127L3_shake_count0.rsp");
 
 #[test]
 fn haetae5_kat_verifies_in_ckb_vm() {
@@ -716,7 +716,7 @@ fn qruov_kat_verifies_in_ckb_vm() {
         kat_field(QRUOV_KAT, "pk"),
         kat_field(QRUOV_KAT, "sm"),
     );
-    let sig = &sm[..agility_lock_core::agility_crypto::QRUOV_SIG_LEN];
+    let sig = &sm[..hpq_lock_core::hpq_crypto::QRUOV_SIG_LEN];
     let cycles = run_kat_verifier(kat_payload(2, &[], &msg, &pk, sig)).expect("KAT verifies");
     println!("QR-UOV 1q127L3 KAT verify in CKB-VM: {cycles} cycles");
     let mut bad = msg.clone();

@@ -1,18 +1,18 @@
-1795681749 1795681752 3.00 101 agility-crypto native test | cargo test -p agility-crypto
-1795681772 1795681777 5.32 101 agility-crypto native test | cargo test -p agility-crypto
-1795681838 1795681840 1.74 0 agility-crypto native test | cargo test -p agility-crypto
-1795681843 1795681846 2.99 101 agility-crypto riscv check | cargo build -p agility-crypto --release --target riscv64imac-unknown-none-elf
-1795681878 1795681880 1.92 0 agility-crypto native test | cargo test -p agility-crypto
-1795681880 1795681884 3.58 0 agility-crypto riscv check | cargo build -p agility-crypto --release --target riscv64imac-unknown-none-elf
+1795681749 1795681752 3.00 101 hpq-crypto native test | cargo test -p hpq-crypto
+1795681772 1795681777 5.32 101 hpq-crypto native test | cargo test -p hpq-crypto
+1795681838 1795681840 1.74 0 hpq-crypto native test | cargo test -p hpq-crypto
+1795681843 1795681846 2.99 101 hpq-crypto riscv check | cargo build -p hpq-crypto --release --target riscv64imac-unknown-none-elf
+1795681878 1795681880 1.92 0 hpq-crypto native test | cargo test -p hpq-crypto
+1795681880 1795681884 3.58 0 hpq-crypto riscv check | cargo build -p hpq-crypto --release --target riscv64imac-unknown-none-elf
 1795682345 1795682379 34.59 0 make build | make build
 1795682436 1795682451 14.67 0 tests build (cargo test --no-run) | cargo test -p tests --no-run
 1795682522 1795682534 12.20 0 make build test clippy | make build test clippy
 1795682538 1795682541 3.65 0 make build test clippy | make build test clippy
-1795682849 1795682982 132.87 0 agility-cli build | cargo build -p agility-cli --release
-1795682989 1795682998 8.76 0 agility-cli build | cargo build -p agility-cli --release
+1795682849 1795682982 132.87 0 hpq-cli build | cargo build -p hpq-cli --release
+1795682989 1795682998 8.76 0 hpq-cli build | cargo build -p hpq-cli --release
 1795683823 1795683895 71.90 0 make build test clippy | make build test clippy
-1795683902 1795683927 24.76 0 clippy agility-cli | cargo clippy -p agility-cli --release
+1795683902 1795683927 24.76 0 clippy hpq-cli | cargo clippy -p hpq-cli --release
 1795683951 1795683964 12.55 0 make build test clippy | make build test clippy
-1795684556 1795684556 0.27 0 agility-crypto KAT test (final) | cargo test -p agility-crypto
+1795684556 1795684556 0.27 0 hpq-crypto KAT test (final) | cargo test -p hpq-crypto
 1795684556 1795684559 2.39 0 make build test clippy (final) | make build test clippy
 1795684565 1795684569 3.27 0 tests nocapture cycles (final) | cargo test -p tests --release -- --nocapture --test-threads 1

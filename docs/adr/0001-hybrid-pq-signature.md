@@ -1,4 +1,4 @@
-# ADR 0001: Hybrid post-quantum signature for ckb-agility-lock
+# ADR 0001: Hybrid post-quantum signature for ckb-hybrid-pq-lock
 
 - Status: Accepted
 - Date: 2026-11-25

@@ -1,10 +1,10 @@
 # Testnet examples
 
-All transactions are on the public CKB testnet and were built, signed, dry-run, and sent with the `agility` CLI. The data behind this page is `docs/testnet-examples.json`; `scripts/check_examples.py` checks every entry against the chain.
+All transactions are on the public CKB testnet and were built, signed, dry-run, and sent with the `hpq` CLI. The data behind this page is `docs/testnet-examples.json`; `scripts/check_examples.py` checks every entry against the chain.
 
 - Hybrid lock code hash: `0x2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f` (hash type `type`, Type ID).
 - Code cell: `0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d:0`.
-- Test keys: Alice, Bob, Carol, and Dave are hybrid keys made with `agility keygen`. The deployer is a secp256k1 key.
+- Test keys: Alice, Bob, Carol, and Dave are hybrid keys made with `hpq keygen`. The deployer is a secp256k1 key.
 
 ## Basic send and receive
 
@@ -36,7 +36,7 @@ All transactions are on the public CKB testnet and were built, signed, dry-run, 
 
 ## Rejected attempts (dry-run only)
 
-The node cannot accept these, so they were checked with `agility dry-run` (the node's `test_tx_pool_accept` RPC, which never broadcasts). Each came from a valid signed transaction changed by `agility tamper`.
+The node cannot accept these, so they were checked with `hpq dry-run` (the node's `test_tx_pool_accept` RPC, which never broadcasts). Each came from a valid signed transaction changed by `hpq tamper`.
 
 - Base: `0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84`. Valid signed Alice -> Bob 300 CKB; dry-run ACCEPTED (32,722,390 cycles) and never sent. The tampered copies come from it.
 
@@ -86,7 +86,7 @@ jsonrpc error: `Server error: TransactionFailedToVerify: Verification failed Scr
 
 ### Wrong key
 
-agility sign refuses to sign Alice's input with Bob's key: "no key given for input group lock ckt1…c7m". The lock-level wrong-key case is covered by the tests signature_from_other_key_fails and wrong_args_fail (exit 23).
+hpq sign refuses to sign Alice's input with Bob's key: "no key given for input group lock ckt1…c7m". The lock-level wrong-key case is covered by the tests signature_from_other_key_fails and wrong_args_fail (exit 23).
 
 ## Setup transactions
 

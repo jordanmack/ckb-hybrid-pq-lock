@@ -1,0 +1,11 @@
+[package]
+name = "hpq-crypto"
+version = "0.1.0"
+edition = "2024"
+description = "HAETAE-5 and QR-UOV 1q127L3 (SHAKE) bindings over the official C code, for ckb-hybrid-pq-lock"
+links = "hpq_crypto"
+
+[dependencies]
+
+[build-dependencies]
+cc = "1"

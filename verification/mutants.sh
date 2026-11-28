@@ -3,7 +3,7 @@
 # source, then runs the proof that must catch it. Every mutant must FAIL its
 # proof; a mutant that passes means the proof is too weak.
 #
-# The real source is never edited. Each copy lives in /tmp/agility-fv-mutant.*.
+# The real source is never edited. Each copy lives in /tmp/hpq-fv-mutant.*.
 # Usage: verification/mutants.sh [NAME_FILTER]
 set -euo pipefail
 
@@ -20,7 +20,7 @@ mutant() {
     if [ -n "$filter" ] && [[ "$name" != *"$filter"* ]]; then return 0; fi
     count=$((count + 1))
     local tmp
-    tmp=$(mktemp -d /tmp/agility-fv-mutant.XXXXXX)
+    tmp=$(mktemp -d /tmp/hpq-fv-mutant.XXXXXX)
     rsync -a --exclude target --exclude build --exclude .git --exclude executables "$top/" "$tmp/"
     python3 - "$tmp/$file" "$from" "$to" <<'EOF'
 import sys
@@ -44,12 +44,12 @@ EOF
     rm -rf "$tmp"
 }
 
-core=crates/agility-lock-core/src/lib.rs
-entry=contracts/ckb-agility-lock/src/main.rs
-shake=crates/agility-crypto/c/glue/prim_shake.c
-qglue=crates/agility-crypto/c/glue/qruov_glue.c
-hglue=crates/agility-crypto/c/glue/haetae_glue.c
-libc=crates/agility-crypto/c/glue/riscv_libc.c
+core=crates/hpq-lock-core/src/lib.rs
+entry=contracts/ckb-hybrid-pq-lock/src/main.rs
+shake=crates/hpq-crypto/c/glue/prim_shake.c
+qglue=crates/hpq-crypto/c/glue/qruov_glue.c
+hglue=crates/hpq-crypto/c/glue/haetae_glue.c
+libc=crates/hpq-crypto/c/glue/riscv_libc.c
 
 # verify_lock
 mutant "skip QR-UOV check" $core kani:verify_lock_exact_decision \

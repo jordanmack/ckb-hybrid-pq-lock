@@ -1,0 +1,21 @@
+[package]
+name = "hpq-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Key, address, balance, sign, send, and dry-run tool for the ckb-hybrid-pq-lock on CKB testnet"
+
+[[bin]]
+name = "hpq"
+path = "src/main.rs"
+
+[dependencies]
+hpq-lock-core = { path = "../hpq-lock-core", features = ["signer"] }
+anyhow = "1"
+ckb-sdk = "5.1"
+ckb-crypto = "1"
+ckb-hash = "1"
+ckb-jsonrpc-types = "1"
+ckb-types = "1"
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

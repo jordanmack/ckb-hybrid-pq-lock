@@ -49,7 +49,7 @@ int main(void) {
   g_sig = sig;
   /* Rust only calls with siglen 200, but the glue must be safe for any value: the
    * buffer is QRUOV_SIG_LEN bytes, so any siglen != 200 must be rejected unread. */
-  int r = agility_qruov_verify(sig, siglen, m, 32, pk);
+  int r = hpq_qruov_verify(sig, siglen, m, 32, pk);
   if (siglen != QRUOV_SIG_LEN) {
     assert(r != 0 && !l_called && !q_called);
   } else {
@@ -63,6 +63,6 @@ int main(void) {
       assert((r == 0) == (q_ret != 0));
     }
   }
-  assert(agility_qruov_pk_len() == 24256 && agility_qruov_sig_len() == 200);
+  assert(hpq_qruov_pk_len() == 24256 && hpq_qruov_sig_len() == 200);
   return 0;
 }

@@ -1,5 +1,5 @@
 /* haetae_glue.c verify wrapper, with crypto_sign_verify replaced by a contract stub.
- * Proves: agility_haetae_verify passes its buffers and lengths through unchanged,
+ * Proves: hpq_haetae_verify passes its buffers and lengths through unchanged,
  * returns the library's answer unchanged (so Rust's `== 0` means "library said 0"),
  * and the glue itself does no out-of-bounds access. The stub checks that every
  * buffer it is allowed to read is readable. Inputs are exactly what Rust passes:
@@ -37,10 +37,10 @@ int main(void) {
   __CPROVER_assume(ctxlen <= 255);
   /* Rust passes a dangling non-null pointer for an empty context; model it as a pointer one past ctx. */
   const uint8_t *ctxp = ctxlen ? ctx : ctx + 255;
-  int r = agility_haetae_verify(sig, sizeof sig, m, 32, ctxp, ctxlen, pk);
+  int r = hpq_haetae_verify(sig, sizeof sig, m, 32, ctxp, ctxlen, pk);
   assert(called == 1 && r == lib_ret);
   assert(g_sig == sig && g_siglen == sizeof sig && g_m == m && g_mlen == 32);
   assert(g_ctx == ctxp && g_ctxlen == ctxlen && g_pk == pk);
-  assert(agility_haetae_pk_len() == 2080 && agility_haetae_sig_len() == 2948);
+  assert(hpq_haetae_pk_len() == 2080 && hpq_haetae_sig_len() == 2948);
   return 0;
 }

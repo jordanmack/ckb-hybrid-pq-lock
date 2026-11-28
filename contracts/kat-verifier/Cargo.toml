@@ -2,11 +2,11 @@
 name = "kat-verifier"
 version = "0.1.0"
 edition = "2024"
-description = "Test-only CKB-VM program: runs agility-crypto verify on data passed in the first witness"
+description = "Test-only CKB-VM program: runs hpq-crypto verify on data passed in the first witness"
 
 [dependencies]
 ckb-std = "1.1"
-agility-crypto = { path = "../../crates/agility-crypto" }
+hpq-crypto = { path = "../../crates/hpq-crypto" }
 
 [features]
 library = []

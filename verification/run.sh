@@ -15,7 +15,7 @@ mem=${FV_MEM:-16G}
 limit=${FV_TIMEOUT:-1200}
 what=${1:-all}
 filter=${2:-}
-work=$(mktemp -d /tmp/agility-fv-run.XXXXXX)
+work=$(mktemp -d /tmp/hpq-fv-run.XXXXXX)
 trap 'rm -rf "$work"' EXIT
 fail=0
 count=0
@@ -85,7 +85,7 @@ fi
 
 if [ "$what" = cbmc ] || [ "$what" = all ]; then
     cbmc=$(ls -d "$HOME"/.kani/kani-*/bin/cbmc | sort -V | tail -1)
-    c="$here/../crates/agility-crypto/c"
+    c="$here/../crates/hpq-crypto/c"
     python3 "$here/cbmc/gen.py" "$work/gen"
     cp "$here"/cbmc/*.c "$work/gen/"
     g="$work/gen"
