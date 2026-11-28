@@ -1,0 +1,47 @@
+1795844358 1795844501 142.24 1 fv cbmc dev run | verification/run.sh cbmc
+1795844506 1795845706 1200.23 1 fv cbmc dev keccakf | verification/run.sh cbmc keccakf_is_24
+1795845749 1795845786 36.95 0 fv cbmc dev keccakf2 | verification/run.sh cbmc keccakf
+1795845792 1795845792 0.11 1 fv kani codegen | cargo kani --only-codegen -Z unstable-options -Z stubbing
+1795845798 1795845807 9.33 1 fv kani codegen | cargo kani --only-codegen -Z unstable-options -Z stubbing
+1795845820 1795845825 4.75 0 fv kani codegen | cargo kani --only-codegen -Z unstable-options -Z stubbing
+1795845833 1795845837 4.47 0 fv kani codegen | cargo kani --only-codegen -Z unstable-options -Z stubbing
+1795845845 1795846100 254.91 1 fv kani dev run | verification/run.sh kani
+1795846107 1795846114 7.16 0 fv kani dev one | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness verify_lock_proofs::verify_lock_exact_decision
+1795846129 1795846132 3.35 0 fv kani dev error_codes | verification/run.sh kani error_codes
+1795846132 1795846148 15.36 0 fv kani dev small_witness | verification/run.sh kani small_witness
+1795846148 1795846155 7.13 0 fv kani dev add_witness_format | verification/run.sh kani add_witness_format
+1795846155 1795846176 20.98 0 fv kani dev zeroed_witness_real_size | verification/run.sh kani zeroed_witness_real_size
+1795846192 1795846219 27.68 1 fv kani dev full_size_lock_only | verification/run.sh kani full_size_lock_only
+1795846219 1795846245 25.40 1 fv kani dev full_size_with_type | verification/run.sh kani full_size_with_type
+1795846245 1795846269 24.36 1 fv kani dev near_size | verification/run.sh kani near_size
+1795846278 1795846363 85.07 0 fv kani dev probe | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness probe_tmp::p1_no_unwind_no_check
+1795846375 1795846375 0.30 1 fv kani dev probe | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness probe_tmp::p3_model_only
+1795846375 1795846376 0.29 1 fv kani dev probe | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness probe_tmp::p2_head20_exact_len
+1795846385 1795846409 24.74 0 fv kani dev probe | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness probe_tmp::p3_model_only
+1795846410 1795846496 86.47 0 fv kani dev probe | ionice -c3 nice -n19 cargo kani -Z stubbing --exact --harness probe_tmp::p2_head20_exact_len
+1795846530 1795846543 12.90 0 fv kani dev small_witness | verification/run.sh kani small_witness
+1795846543 1795846637 94.89 0 fv kani dev full_size_lock_only | verification/run.sh kani full_size_lock_only
+1795846637 1795846725 87.22 0 fv kani dev full_size_with_tail | verification/run.sh kani full_size_with_tail
+1795846725 1795846789 63.95 0 fv kani dev near_size | verification/run.sh kani near_size
+1795846801 1795846810 9.41 0 fv kani dev add_witness_format | verification/run.sh kani add_witness_format
+1795846810 1795846952 141.96 0 fv kani dev zeroed_witness_equals | verification/run.sh kani zeroed_witness_equals
+1795846957 1795847054 96.80 1 fv kani dev entry_accepts | verification/run.sh kani entry_accepts
+1795847063 1795847167 104.34 1 fv kani dev entry_accepts | verification/run.sh kani entry_accepts
+1795847173 1795847271 97.67 1 fv kani dev entry probe | verification/run.sh kani entry_accepts
+1795847281 1795847363 81.29 0 fv kani dev entry probe2 | verification/run.sh kani entry_accepts
+1795847375 1795847480 105.04 1 fv kani dev entry_accepts | verification/run.sh kani entry_accepts
+1795847486 1795847537 51.15 1 fv kani dev entry probe3 | verification/run.sh kani entry_accepts
+1795847556 1795847655 98.94 0 fv kani dev entry_accepts | verification/run.sh kani entry_accepts
+1795847658 1795847722 63.37 0 fv kani dev entry_exit_codes | verification/run.sh kani entry_exit_codes
+1795847722 1795847775 53.42 0 fv kani dev entry_passes_args | verification/run.sh kani entry_passes_args
+1795847775 1795847786 11.07 0 fv kani dev verify_lock_exact | verification/run.sh kani verify_lock_exact
+1795847824 1795847845 20.46 0 fv mutants dev one | verification/mutants.sh skip QR-UOV
+1795847852 1795848931 1078.82 0 fv mutants dev all | verification/mutants.sh
+1795848966 1795848980 13.29 0 fv molecule model test | cargo test --release
+1795848987 1795848987 0.80 0 fv molecule model test | cargo test --release
+1795848987 1795848993 5.95 0 fv clippy | cargo clippy --release --all-targets
+1795849000 1795849001 0.31 0 fv clippy | cargo clippy --release --all-targets
+1795849001 1795849002 0.87 0 fv molecule model test | cargo test --release
+1795849015 1795849810 794.32 0 fv make verify (record run) | make verify
+1795849818 1795850918 1099.91 0 fv make verify-mutants (record run) | make verify-mutants
+1795850926 1795850932 5.66 0 fv regression make test clippy | make test clippy

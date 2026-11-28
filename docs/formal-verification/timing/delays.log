@@ -1,0 +1,3 @@
+# Delays to subtract from the formal verification wall time.
+# Format: start_epoch end_epoch reason
+# A delay is time blocked on the user, or a session stop/restart not caused by the work.

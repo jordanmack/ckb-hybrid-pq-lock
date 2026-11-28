@@ -1,6 +1,6 @@
 # Formal verification plan
 
-Status: research and spike done (2026-11-27). Implementation not started.
+Status: done (2026-11-28). The results are in `report.md`. This file keeps the original plan and the spike measurements; paths moved from `verification/spike/` to `verification/`.
 
 ## Goal
 
