@@ -2,7 +2,7 @@
 name = "agility-lock-core"
 version = "0.1.0"
 edition = "2024"
-description = "Shared logic of the ckb-agility hybrid lock: sighash-all message, witness layout, args hash, and verification"
+description = "Shared logic of the ckb-hybrid-pq-lock: sighash-all message, witness layout, args hash, and verification"
 
 [dependencies]
 agility-crypto = { path = "../agility-crypto" }

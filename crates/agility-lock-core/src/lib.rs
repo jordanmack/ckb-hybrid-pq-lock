@@ -1,4 +1,4 @@
-//! Shared logic of the ckb-agility hybrid lock.
+//! Shared logic of the ckb-hybrid-pq-lock.
 //!
 //! The lock unlocks only when a HAETAE-5 signature AND a QR-UOV 1q127L3
 //! (SHAKE) signature both verify over the same 32-byte sighash-all message.

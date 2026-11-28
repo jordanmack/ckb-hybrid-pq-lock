@@ -19,7 +19,7 @@ def call(method, params):
     req = urllib.request.Request(
         RPC,
         data=json.dumps({"id": 1, "jsonrpc": "2.0", "method": method, "params": params}).encode(),
-        headers={"content-type": "application/json", "user-agent": "ckb-agility-check/1"},
+        headers={"content-type": "application/json", "user-agent": "ckb-hybrid-pq-lock-check/1"},
     )
     reply = json.load(urllib.request.urlopen(req, timeout=60))
     if "error" in reply:

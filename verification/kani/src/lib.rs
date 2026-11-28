@@ -1,4 +1,4 @@
-//! Bounded formal proofs (Kani) for the ckb-agility hybrid lock.
+//! Bounded formal proofs (Kani) for the ckb-hybrid-pq-lock.
 //!
 //! Scope: our own Rust code. The crypto libraries, molecule, blake2b, and the
 //! ckb-std syscalls are replaced by stubs or models (see `models.rs` and

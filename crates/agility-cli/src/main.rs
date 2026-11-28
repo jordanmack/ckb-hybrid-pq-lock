@@ -1,5 +1,5 @@
 //! `agility`: keys, addresses, balances, signing, sending, and dry runs for
-//! the ckb-agility hybrid lock (HAETAE-5 + QR-UOV) on CKB testnet.
+//! the ckb-hybrid-pq-lock (HAETAE-5 + QR-UOV) on CKB testnet.
 //!
 //! Transactions are planned as JSON files (`build-*`), signed in place
 //! (`sign`), then checked (`dry-run`) or broadcast (`send`).
@@ -19,7 +19,7 @@ use tx::{Deployment, Plan};
 pub const DEFAULT_RPC: &str = "https://testnet.ckb.dev/";
 
 #[derive(Parser)]
-#[command(name = "agility", about = "ckb-agility hybrid lock tool (CKB testnet)")]
+#[command(name = "agility", about = "ckb-hybrid-pq-lock tool (CKB testnet)")]
 struct Cli {
     /// CKB node RPC URL (public testnet by default).
     #[arg(long, global = true, default_value = DEFAULT_RPC)]

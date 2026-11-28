@@ -2,7 +2,7 @@
 name = "agility-cli"
 version = "0.1.0"
 edition = "2024"
-description = "Key, address, balance, sign, send, and dry-run tool for the ckb-agility hybrid lock on CKB testnet"
+description = "Key, address, balance, sign, send, and dry-run tool for the ckb-hybrid-pq-lock on CKB testnet"
 
 [[bin]]
 name = "agility"

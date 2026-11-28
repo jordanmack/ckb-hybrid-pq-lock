@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bounded formal proofs for the ckb-agility lock (Kani and CBMC).
+# Bounded formal proofs for ckb-hybrid-pq-lock (Kani and CBMC).
 #
 # Each proof runs alone in a transient systemd unit with a hard memory cap and
 # no swap, at low priority. A proof that runs out of memory is killed alone and

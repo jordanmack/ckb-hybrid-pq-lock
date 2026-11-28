@@ -2,7 +2,7 @@
 name = "agility-crypto"
 version = "0.1.0"
 edition = "2024"
-description = "HAETAE-5 and QR-UOV 1q127L3 (SHAKE) bindings over the official C code, for ckb-agility"
+description = "HAETAE-5 and QR-UOV 1q127L3 (SHAKE) bindings over the official C code, for ckb-hybrid-pq-lock"
 links = "agility_crypto"
 
 [dependencies]
