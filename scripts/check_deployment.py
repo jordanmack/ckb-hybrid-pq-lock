@@ -10,6 +10,8 @@ import urllib.request
 
 RPC = sys.argv[1] if len(sys.argv) > 1 else "https://testnet.ckb.dev/"
 OLD_SAMPLE = ("0x91e756807a5abff68704adffd95e3f08fdab5b9d0ffb0c5e9cf42a3640a1df9e", "0x0")
+# The first deploy tx; it spent OLD_SAMPLE. Later Type ID upgrades spend the previous code cell.
+FIRST_DEPLOY = "0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d"
 TYPE_ID = "0x00000000000000000000000000000000000000000000000000545950455f4944"
 
 
@@ -55,9 +57,10 @@ def main():
     old = call("get_live_cell", [{"tx_hash": OLD_SAMPLE[0], "index": OLD_SAMPLE[1]}, False])
     print("old sample cell", ":".join(OLD_SAMPLE), "status:", old["status"])
     check("old sample cell is no longer live", old["status"] != "live")
-    spent_by = [i["previous_output"] for i in tx["transaction"]["inputs"]]
+    first = call("get_transaction", [FIRST_DEPLOY])["transaction"]
+    spent_by = [i["previous_output"] for i in first["inputs"]]
     check(
-        "deploy tx spent the old sample cell (CKB reclaimed)",
+        "first deploy tx spent the old sample cell (CKB reclaimed)",
         {"tx_hash": OLD_SAMPLE[0], "index": OLD_SAMPLE[1]} in spent_by,
     )
     sys.exit(0 if ok else 1)

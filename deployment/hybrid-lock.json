@@ -2,9 +2,9 @@
   "network": "testnet",
   "code_hash": "0x2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f",
   "hash_type": "type",
-  "tx_hash": "0x8ace5598c3db2a59b0e3a831b28f545e20549c26b36414e278b46cd53b5a211d",
+  "tx_hash": "0xc7357524e226f4e2376b72c6accc19fd35c279022bb71021036b5051c5553c7d",
   "index": 0,
   "type_id_args": "0x4ad057525e16293081c6c05eedc0804c2902f4e1149481c669d1d259a3fe391b",
-  "data_hash": "0xd320e23d1e0a89ca639856ab1eea2bd715ad2142bc8a9ab9e825efb4ddfc7f4a",
-  "binary_size": 77392
+  "data_hash": "0x49c3e93dbfd4b8afed49d20ee42428444203277a64eed0e14ac5a419c6709b7a",
+  "binary_size": 77384
 }

@@ -1,28 +1,28 @@
 == base (valid, not sent)
-ACCEPTED (not broadcast) tx 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84
-cycles: 32722390
+signed /tmp/hpq-replay/tx/reject-base.json (tx hash 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c)
+ACCEPTED (not broadcast) tx 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c
+cycles: 32722362
 fee: 0.00029907 CKB
-tampered (haetae-sig) copy: /tmp/grok-goal-89f7eed1ce78/implementer/tx/reject-haetae-sig.json (tx hash 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84)
+tampered (haetae-sig) copy: /tmp/hpq-replay/tx/reject-haetae-sig.json (tx hash 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c)
 == tampered: haetae-sig
-REJECTED tx 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84
+REJECTED tx 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c
 node error: jsonrpc error: `Server error: TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Inputs[0].Lock, cause: ValidationFailure: see error code 24 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-type-hash/2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f.html#24 })`
 exit=2
-tampered (qruov-sig) copy: /tmp/grok-goal-89f7eed1ce78/implementer/tx/reject-qruov-sig.json (tx hash 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84)
+tampered (qruov-sig) copy: /tmp/hpq-replay/tx/reject-qruov-sig.json (tx hash 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c)
 == tampered: qruov-sig
-REJECTED tx 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84
+REJECTED tx 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c
 node error: jsonrpc error: `Server error: TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Inputs[0].Lock, cause: ValidationFailure: see error code 25 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-type-hash/2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f.html#25 })`
 exit=2
-tampered (pubkey) copy: /tmp/grok-goal-89f7eed1ce78/implementer/tx/reject-pubkey.json (tx hash 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84)
+tampered (pubkey) copy: /tmp/hpq-replay/tx/reject-pubkey.json (tx hash 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c)
 == tampered: pubkey
-REJECTED tx 0xc5a92e42ba3ab5077a1297a7d302edec8f158b52771401298645b6dee09cda84
+REJECTED tx 0xd67307aaab27fd1f7013f914cf42fe755baaac72d15968e3f5118958739eca9c
 node error: jsonrpc error: `Server error: TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Inputs[0].Lock, cause: ValidationFailure: see error code 23 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-type-hash/2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f.html#23 })`
 exit=2
-tampered (output-capacity) copy: /tmp/grok-goal-89f7eed1ce78/implementer/tx/reject-output-capacity.json (tx hash 0xc3e027ad055496c85a810298a5e962fcacfb465f153685a8469daa2b3cf5eb70)
+tampered (output-capacity) copy: /tmp/hpq-replay/tx/reject-output-capacity.json (tx hash 0xb2851f3d5984b264e3d05808acc47ad0e21f1078d666ccb1b0c749690596c453)
 == tampered: output-capacity
-REJECTED tx 0xc3e027ad055496c85a810298a5e962fcacfb465f153685a8469daa2b3cf5eb70
+REJECTED tx 0xb2851f3d5984b264e3d05808acc47ad0e21f1078d666ccb1b0c749690596c453
 node error: jsonrpc error: `Server error: TransactionFailedToVerify: Verification failed Script(TransactionScriptError { source: Inputs[0].Lock, cause: ValidationFailure: see error code 24 on page https://nervosnetwork.github.io/ckb-script-error-codes/by-type-hash/2635ea5ec15a33de1d3d1166295997005c922c2339604563c1f53f02974b7e0f.html#24 })`
 exit=2
-== wrong key: Alice's input signed by Bob
 == wrong key: Alice's input signed with Bob's key (sign refuses: no key for the input group)
 Error: no key given for input group lock ckt1qqnrt6j7c9dr8hsa85gkv22ejuq9ey3vyvukq3trc86n7q5hfdlq7qdygdsx9ec87p999t66pg9aehwvzqtmn3p33xcrj3rkc56xckjpqs3g6c7m
 sign exit=1
