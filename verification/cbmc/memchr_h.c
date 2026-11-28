@@ -1,4 +1,4 @@
-/* SPIKE: glue/riscv_libc.c memchr returns the first match or NULL, reads only s[0..n). */
+/* glue/riscv_libc.c memchr returns the first match or NULL, reads only s[0..n). */
 #include <stddef.h>
 #include <assert.h>
 #include "riscv_libc.c"

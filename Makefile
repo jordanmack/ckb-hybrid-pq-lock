@@ -90,6 +90,17 @@ CARGO_CMD :=
 cargo:
 	cargo $(CARGO_CMD) $(CARGO_ARGS)
 
+# Bounded formal proofs (Kani and CBMC), then the molecule model cross-check.
+# Not part of `make test`: the proofs take several minutes and up to 16 GB of RAM.
+# Each proof runs alone under a memory cap (see verification/run.sh).
+# `make verify-mutants` checks that each proof catches a deliberate bug.
+verify:
+	cd verification/kani && ionice -c3 nice -n19 cargo test --release
+	verification/run.sh all
+
+verify-mutants:
+	verification/mutants.sh
+
 clean:
 	rm -rf build
 	cargo clean
@@ -284,5 +295,5 @@ coverage-install:
 coverage-clean:
 	rm -rf $(COVERAGE_DIR)
 
-.PHONY: build test check clippy fmt cargo clean prepare checksum \
+.PHONY: build test check clippy fmt cargo clean prepare checksum verify verify-mutants \
         build-sim build-sim-cov coverage-run-tests coverage coverage-html coverage-lcov coverage-install coverage-clean

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Run a compile command at low priority and log its wall time.
 # Usage: scripts/timed <label> <command...>
+# TIMED_LOG overrides the log file (default docs/timing/compile.log).
 # Each line in docs/timing/compile.log: start_epoch end_epoch seconds exit label | command
 set -u
 label="$1"; shift
-log="$(cd "$(dirname "$0")/.." && pwd)/docs/timing/compile.log"
+log="${TIMED_LOG:-$(cd "$(dirname "$0")/.." && pwd)/docs/timing/compile.log}"
 mkdir -p "$(dirname "$log")"
 start=$(date +%s.%N)
 ionice -c3 nice -n19 "$@"

@@ -1,4 +1,4 @@
-/* SPIKE: our RC table equals FIPS 202 Algorithm 5 (rc LFSR) round constants. */
+/* Our RC table equals FIPS 202 Algorithm 5 (rc LFSR) round constants. */
 #include <stdint.h>
 #include <assert.h>
 #define ROTL(x, y) (((x) << (y)) | ((x) >> (64 - (y))))
