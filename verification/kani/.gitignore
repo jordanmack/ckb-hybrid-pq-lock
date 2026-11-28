@@ -1,3 +1,3 @@
-# Spike build output (matches the root /target and /Cargo.lock rules).
+# Proof build output (matches the root /target and /Cargo.lock rules).
 /target
 /Cargo.lock

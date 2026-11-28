@@ -1,6 +1,6 @@
 # Formal verification report
 
-Status: bounded proofs complete (2026-11-28). No bug was found in the lock, so the deployed code is unchanged.
+Status: bounded proofs complete (2026-11-28). No bug was found in the lock logic.
 
 ## Claim
 
@@ -120,7 +120,7 @@ A QR-UOV signature does not bind every byte of its public key. Some 1-byte chang
 
 ## Changes to the lock
 
-None. All proofs passed on the deployed source, so there was no redeploy and no example replay. `scripts/check_deployment.py` still shows that the on-chain binary equals the local build.
+The proofs found no bug, so the lock logic did not change. Later the project was renamed. The rename changed only the source paths stored in the binary, so the code cell was upgraded with Type ID (same code hash), all testnet examples were replayed (`docs/testnet-examples.md`), and `make verify` and `make verify-mutants` were run again on the renamed source. `scripts/check_deployment.py` shows that the on-chain binary equals the local build.
 
 ## Files
 
